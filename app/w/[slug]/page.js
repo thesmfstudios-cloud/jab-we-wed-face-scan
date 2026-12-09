@@ -32,7 +32,9 @@ export default async function WeddingPage({ params }) {
   const event = await load(slug);
   // Gallery not created yet, still a draft, or not opened to guests:
   // show the "photos coming soon" landing page with the WhatsApp inquiry.
-  if (event === null || event?.status === 'draft' || (event && !isGuestOpen(event) && event.status !== 'archived')) {
+  // A database hiccup (event === undefined) also shows the landing page, so a
+  // scanned QR never lands on an error screen.
+  if (event === undefined || event === null || event?.status === 'draft' || (event && !isGuestOpen(event) && event.status !== 'archived')) {
     const ready = event && event.status !== 'draft';
     return <><RefreshPing slug={slug} /><ComingSoon couple={ready ? coupleNames(event) : ''} date={ready ? formatDate(event.event_date) : ''} /></>;
   }
