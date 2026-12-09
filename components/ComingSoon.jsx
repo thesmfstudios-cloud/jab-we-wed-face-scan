@@ -24,7 +24,7 @@ export default function ComingSoon({ couple = '', date = '' }) {
 
         <div className="soon-arch fade-in">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={COUPLE_PHOTO} alt={couple ? `${couple} at their wedding` : 'The couple at their wedding'} width="900" height="1124" />
+          <img src={COUPLE_PHOTO} alt={couple ? `${couple} at their wedding` : 'The couple at their wedding'} width="900" height="1191" />
         </div>
 
         {couple && <h1 className="soon-couple">{couple}</h1>}
